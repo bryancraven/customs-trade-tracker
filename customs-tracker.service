@@ -1,0 +1,29 @@
+[Unit]
+Description=Taiwan & South Korea Customs Export Data Tracker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=%i
+Group=%i
+WorkingDirectory=/opt/customs-trade-tracker
+ExecStart=/opt/customs-trade-tracker/venv/bin/python main.py
+ExecStopPost=/bin/sh -c '/usr/bin/pkill -f "chromedriver.*customs" || true; /usr/bin/pkill -f "chromium.*--headless.*customs" || true'
+Restart=no
+
+# Environment
+Environment=DISPLAY=:0
+EnvironmentFile=-/etc/customs-tracker.env
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=customs-tracker
+
+# Resource limits
+MemoryMax=768M
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data files
+data/*.csv
+data/chart_data/*.csv
+data/report_state.json
+data/taiwan_debug/
+data/*.pid
+data/*.out
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

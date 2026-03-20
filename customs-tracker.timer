@@ -1,0 +1,32 @@
+[Unit]
+Description=Scheduled trigger for Taiwan & South Korea Customs Export Data Tracker
+
+[Timer]
+# Day 1: catch Korea provisional data (appears ~1st of month)
+OnCalendar=*-*-01 12:00:00
+OnCalendar=*-*-01 18:00:00
+
+# Days 2-15: every 6 hours for provisional -> confirmed data window
+# Email is deduplicated in app logic and only sent when period/data changes
+OnCalendar=*-*-02..15 00:00:00
+OnCalendar=*-*-02..15 06:00:00
+OnCalendar=*-*-02..15 12:00:00
+OnCalendar=*-*-02..15 18:00:00
+
+# Day 16: confirmed-data checkpoint
+OnCalendar=*-*-16 09:00:00
+
+# Days 17-20: catch delayed confirmations (daily at 09:00)
+OnCalendar=*-*-17..20 09:00:00
+
+# If system was off during scheduled time, run on next boot
+Persistent=true
+
+# Add some randomization to avoid exact timing
+RandomizedDelaySec=300
+
+# Accuracy (allow grouping with other timers)
+AccuracySec=1h
+
+[Install]
+WantedBy=timers.target
