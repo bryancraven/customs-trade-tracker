@@ -210,7 +210,7 @@ if TEST_MODE:
 # ============================================================================
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
-LOG_DIR = os.path.join(os.path.dirname(BASE_DIR), "logs")
+LOG_DIR = os.environ.get("LOG_DIR", os.path.join(BASE_DIR, "logs"))
 
 TAIWAN_CSV = os.path.join(DATA_DIR, "customs_taiwan.csv")
 KOREA_CSV = os.path.join(DATA_DIR, "customs_korea.csv")

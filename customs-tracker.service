@@ -5,16 +5,16 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-User=%i
-Group=%i
-WorkingDirectory=/opt/customs-trade-tracker
-ExecStart=/opt/customs-trade-tracker/venv/bin/python main.py
+User=__RUN_AS_USER__
+Group=__RUN_AS_GROUP__
+WorkingDirectory=__INSTALL_DIR__
+ExecStart=__PYTHON_BIN__ __INSTALL_DIR__/main.py
 ExecStopPost=/bin/sh -c '/usr/bin/pkill -f "chromedriver.*customs" || true; /usr/bin/pkill -f "chromium.*--headless.*customs" || true'
 Restart=no
 
 # Environment
 Environment=DISPLAY=:0
-EnvironmentFile=-/etc/customs-tracker.env
+EnvironmentFile=-__ENV_FILE__
 
 # Logging
 StandardOutput=journal

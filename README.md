@@ -98,13 +98,9 @@ Register at [data.go.kr](https://www.data.go.kr/data/15083458/openapi.do) and re
 For automated scheduled runs, use the provided service and timer:
 
 ```bash
-# Install service and timer (script handles the copy and daemon-reload):
-sudo bash install_systemd.sh
-
-# Store credentials in system env file (do not commit this file):
-sudo cp .env /etc/customs-tracker.env
-sudo chmod 600 /etc/customs-tracker.env
-# Verify EnvironmentFile=/etc/customs-tracker.env is in the [Service] section of customs-tracker.service
+# Install service and timer with your actual repo path, venv, and service user:
+chmod +x install_systemd.sh
+sudo RUN_AS_USER=customs-tracker INSTALL_DIR=/path/to/customs-trade-tracker ./install_systemd.sh
 
 # Check timer status
 sudo systemctl status customs-tracker.timer
@@ -115,8 +111,6 @@ sudo systemctl start customs-tracker.service
 # View logs
 journalctl -u customs-tracker -f
 ```
-
-Before running `install_systemd.sh`, open the service file and verify the `WorkingDirectory` and `ExecStart` paths match your install location.
 
 The timer polls on a publication-aware schedule:
 - Day 1: twice (catch Korea provisional data)
@@ -198,7 +192,7 @@ Verify `GMAIL_ADDRESS` and `GMAIL_APP_PASSWORD` are set. Gmail App Password is r
 The `data/` directory is created automatically on first run. If you see permission errors, check that the user running the process has write access to the repo directory.
 
 **Systemd service fails to start**
-Check `journalctl -u customs-tracker -e`. Common causes: `WorkingDirectory` doesn't exist, `EnvironmentFile` not found, or wrong Python path. Make sure `install_systemd.sh` has been run and paths in the service file match your install location.
+Check `journalctl -u customs-tracker -e`. Common causes: `INSTALL_DIR` was rendered incorrectly, `/etc/customs-tracker.env` is missing or incomplete, or the venv Python path is wrong. Re-run `install_systemd.sh` with the correct `INSTALL_DIR`, `RUN_AS_USER`, or `PYTHON_BIN` overrides if needed.
 
 ## License
 
