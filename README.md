@@ -2,6 +2,8 @@
 
 Monthly automated tracker for **Taiwan** and **South Korea** customs export data, focused on semiconductor trade flows. Scrapes government portals, stores CSV history, generates charts, and emails professional HTML reports.
 
+Originally developed to run natively on a Raspberry Pi, this OSS version is being generalized and security-hardened for broader deployment in non-RPi environments.
+
 ## Features
 
 - **17 HS codes** covering processors, memory, substrates, equipment, networking, power delivery, and more
